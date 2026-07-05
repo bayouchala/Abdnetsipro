@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Practical Action Ethiopia – women-led NGO working on sustainable agriculture, clean water, education, health, renewable energy, and climate resilience.">
+    <title>Practical Action Ethiopia | Resilience · Equity · Innovation</title>
+    <!-- Montserrat & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== ORIGINAL VARIABLES & RESETS (kept intact) ===== */
+        :root {
+            --primary-color: #0d4a2b;
+            --primary-dark: #072a18;
+            --secondary-accent: #1ea56a;
+            --secondary-dark: #15794d;
+            --highlight-gold: #f6a623;
+            --highlight-gold-hover: #da8e15;
+            --dark-neutral: #1a241f;
+            --light-bg: #f4f7f5;
+            --pure-white: #ffffff;
+            --text-muted: #5a6560;
+            --box-shadow-subtle: 0 4px 20px rgba(13, 74, 43, 0.06);
+            --box-shadow-hover: 0 12px 35px rgba(13, 74, 43, 0.12);
+            --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--dark-neutral);
+            overflow-x: hidden;
+            line-height: 1.6;
+            padding-top: 85px;
+        }
+        .global-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 3.5rem;
+            position: relative;
+            text-transform: uppercase;
+        }
+        .global-title::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background-color: var(--highlight-gold);
+            border-radius: 2px;
+        }
+        /* ===== NAVIGATION (exact from original, logo updated) ===== */
+        .main-header {
+            background-color: var(--primary-color);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 85px;
+            z-index: 2000;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+        }
+        .navbar-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo-brand {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: var(--pure-white);
+        }
+        .logo-main { font-size: 1.4rem; font-weight: 800; line-height: 1.2; letter-spacing: 0.5px; }
+        .logo-sub { font-size: 0.8rem; font-weight: 600; color: var(--highlight-gold); text-transform: uppercase; letter-spacing: 1.5px; margin-top: 3px; }
+        .navigation-drawer { display: flex; align-items: center; gap: 2.5rem; }
+        .nav-menu-list { display: flex; list-style: none; align-items: center; gap: 1.8rem; }
+        .nav-menu-link { color: var(--pure-white); text-decoration: none; font-weight: 500; font-size: 0.95rem; padding: 6px 0; transition: var(--transition-smooth); }
+        .nav-menu-link:hover, .nav-menu-link.active { color: var(--highlight-gold); }
+        .has-dropdown { position: relative; }
+        .dropdown-trigger { display: flex; align-items: center; gap: 6px; }
+        .drop-icon { font-size: 0.75rem; transition: var(--transition-smooth); }
+        .dropdown-menu-list {
+            position: absolute; top: calc(100% + 15px); left: 50%; transform: translateX(-50%) translateY(10px);
+            background-color: var(--pure-white); min-width: 240px; border-radius: 8px; list-style: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15); padding: 8px 0; opacity: 0; visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        @media (min-width: 993px) {
+            .has-dropdown:hover .dropdown-menu-list { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+            .has-dropdown:hover .drop-icon { transform: rotate(180deg); }
+        }
+        .dropdown-menu-link { display: block; padding: 12px 20px; color: var(--dark-neutral); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: var(--transition-smooth); }
+        .dropdown-menu-link:hover { background-color: var(--light-bg); color: var(--primary-color); padding-left: 24px; }
+        .action-donate-btn {
+            background-color: var(--highlight-gold); color: var(--pure-white); border: none; padding: 12px 26px;
+            border-radius: 6px; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: var(--transition-smooth);
+            text-decoration: none; display: inline-block;
+        }
+        .action-donate-btn:hover { background-color: var(--highlight-gold-hover); transform: translateY(-2px); }
+        .mobile-toggle-btn { display: none; flex-direction: column; justify-content: space-between; width: 26px; height: 19px; background: transparent; border: none; cursor: pointer; z-index: 2100; }
+        .mobile-toggle-btn .bar { width: 100%; height: 3px; background-color: var(--pure-white); border-radius: 2px; transition: var(--transition-smooth); }
+        /* Hero (exact original) */
+        .hero-section {
+            height: 640px;
+            background: linear-gradient(rgba(7,42,24,0.6), rgba(7,42,24,0.5)), url("https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=1600") center/cover no-repeat;
+            display: flex; align-items: center;
+        }
+        .hero-container-box { max-width: 1200px; margin: 0 auto; padding: 0 24px; color: var(--pure-white); }
+        .hero-display-heading { font-size: 3.8rem; font-weight: 800; line-height: 1.15; max-width: 850px; margin-bottom: 1.5rem; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+        .hero-supporting-text { font-size: 1.25rem; max-width: 720px; margin-bottom: 2.5rem; opacity: 0.95; }
+        .hero-cta-button-group { display: flex; gap: 1.2rem; }
+        .interactive-btn { padding: 16px 34px; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: var(--transition-smooth); text-decoration: none; display: inline-block; }
+        .btn-white { background-color: var(--pure-white); color: var(--primary-color); }
+        .btn-white:hover { background-color: var(--light-bg); transform: translateY(-3px); }
+        .btn-green { background-color: var(--secondary-accent); color: var(--pure-white); }
+        .btn-green:hover { background-color: var(--secondary-dark); transform: translateY(-3px); }
+        /* Spotlight cards (exact original) */
+        .spotlight-cards-section { max-width: 1200px; margin: -100px auto 5rem; padding: 0 24px; position: relative; z-index: 100; }
+        .spotlight-grid-layout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .spotlight-card-item { background: var(--pure-white); border-radius: 16px; padding: 2.5rem 1.5rem; text-align: center; box-shadow: var(--box-shadow-subtle); transition: var(--transition-smooth); border-bottom: 4px solid transparent; }
+        .spotlight-card-item:hover { transform: translateY(-8px); border-bottom-color: var(--secondary-accent); }
+        .spotlight-icon-frame { width: 75px; height: 75px; background: #eaf6f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; transition: var(--transition-smooth); }
+        .spotlight-card-item:hover .spotlight-icon-frame { background-color: var(--primary-color); }
+        .spotlight-icon { font-size: 2rem; color: var(--primary-color); transition: var(--transition-smooth); }
+        .spotlight-card-item:hover .spotlight-icon { color: var(--pure-white); }
+        .spotlight-card-title { font-size: 1.3rem; color: var(--primary-color); font-weight: 700; margin-bottom: 0.8rem; }
+        .spotlight-card-description { font-size: 0.9rem; color: var(--text-muted); }
+        /* About section (exact original) */
+        .about-summary-section { max-width: 1200px; margin: 0 auto 6rem; padding: 0 24px; }
+        .about-grid-layout { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: center; }
+        .about-text-content h3 { font-size: 1.6rem; color: var(--primary-color); margin-bottom: 1.2rem; }
+        .about-text-content p { color: var(--text-muted); margin-bottom: 1.5rem; font-size: 1rem; }
+        .about-image-showcase { width: 100%; height: 380px; border-radius: 14px; overflow: hidden; }
+        .about-image-showcase img { width: 100%; height: 100%; object-fit: cover; }
+        /* New: Commitment & Safeguarding Section (added without altering others) */
+        .commitment-grid-section { max-width: 1200px; margin: 2rem auto 4rem; padding: 0 24px; }
+        .commitment-inner-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+        .commit-card { background: var(--pure-white); border-radius: 20px; padding: 2rem; box-shadow: var(--box-shadow-subtle); border-left: 5px solid var(--highlight-gold); transition: var(--transition-smooth); }
+        .commit-card h4 { color: var(--primary-color); font-size: 1.4rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 12px; }
+        .commit-card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.5; }
+        /* Methodology (exact original) */
+        .methodology-process-section { background: var(--pure-white); padding: 6rem 0; margin-bottom: 6rem; }
+        .methodology-container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .methodology-grid-layout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+        .methodology-step-box { background: var(--light-bg); border-radius: 12px; padding: 3rem 2rem; text-align: center; transition: var(--transition-smooth); border-top: 4px solid transparent; }
+        .methodology-step-box:hover { transform: translateY(-5px); background: var(--pure-white); box-shadow: var(--box-shadow-hover); border-top-color: var(--highlight-gold); }
+        .methodology-badge-number { width: 65px; height: 65px; border: 3px solid var(--primary-color); background: var(--pure-white); color: var(--primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: 800; margin: 0 auto 1.5rem; transition: var(--transition-smooth); }
+        .methodology-step-box:hover .methodology-badge-number { background: var(--primary-color); color: var(--pure-white); }
+        /* Achievements stats (new section, but does not affect requested sections) */
+        .achievement-stats { max-width: 1200px; margin: 0 auto 6rem; padding: 0 24px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .stat-card { background: var(--pure-white); border-radius: 24px; padding: 2rem; text-align: center; box-shadow: var(--box-shadow-subtle); transition: var(--transition-smooth); }
+        .stat-card:hover { transform: translateY(-6px); background: var(--primary-color); color: white; }
+        .stat-number { font-size: 2.8rem; font-weight: 800; color: var(--highlight-gold); margin-bottom: 0.5rem; }
+        .stat-label { font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        .stat-card:hover .stat-number { color: white; }
+        /* Projects grid (exact original) */
+        .portfolio-projects-section { max-width: 1200px; margin: 0 auto 6rem; padding: 0 24px; }
+        .portfolio-grid-layout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .portfolio-card-unit { background: var(--pure-white); border-radius: 14px; overflow: hidden; box-shadow: var(--box-shadow-subtle); transition: var(--transition-smooth); display: flex; flex-direction: column; height: 100%; }
+        .portfolio-card-unit:hover { transform: translateY(-5px); box-shadow: var(--box-shadow-hover); }
+        .portfolio-image-mask { width: 100%; height: 230px; overflow: hidden; }
+        .portfolio-image-mask img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition-smooth); }
+        .portfolio-card-unit:hover .portfolio-image-mask img { transform: scale(1.06); }
+        .portfolio-card-content { padding: 1.8rem; flex-grow: 1; }
+        .portfolio-card-heading { font-size: 1.25rem; color: var(--primary-color); font-weight: 700; margin-bottom: 0.8rem; }
+        .portfolio-card-paragraph { font-size: 0.95rem; color: var(--text-muted); }
+        /* Partnership & Networks section (new, neutral style) */
+        .partnership-banner { max-width: 1200px; margin: 0 auto 5rem; padding: 0 24px; }
+        .partnership-card { background: linear-gradient(135deg, #eef5f1 0%, #ffffff 100%); border-radius: 28px; padding: 3rem; box-shadow: var(--box-shadow-subtle); text-align: center; }
+        .partnership-card h2 { color: var(--primary-color); font-size: 1.8rem; margin-bottom: 1rem; }
+        .partnership-card p { max-width: 800px; margin: 0.5rem auto; color: var(--text-muted); }
+        /* ===== Volunteer, Events, Stay Updated, Footer – EXACT ORIGINAL STYLES ===== */
+        .forms-events-section { max-width: 1200px; margin: 0 auto 6rem; padding: 0 24px; }
+        .forms-events-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+        .form-card, .events-card { background: var(--pure-white); border-radius: 20px; padding: 2rem; box-shadow: var(--box-shadow-subtle); }
+        .form-card h3, .events-card h3 { color: var(--primary-color); font-size: 1.6rem; margin-bottom: 1.5rem; border-left: 5px solid var(--highlight-gold); padding-left: 1rem; }
+        .input-group { margin-bottom: 1.2rem; }
+        .input-group input, .input-group select, .input-group textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; }
+        .btn-submit { background: var(--secondary-accent); color: white; border: none; padding: 12px 24px; border-radius: 40px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .btn-submit:hover { background: var(--secondary-dark); }
+        .event-item { border-bottom: 1px solid #eee; padding: 1rem 0; display: flex; justify-content: space-between; align-items: center; }
+        .event-date { background: var(--primary-color); color: white; padding: 5px 12px; border-radius: 30px; font-size: 0.8rem; cursor: pointer; transition: 0.2s; }
+        .event-date:hover { background: var(--highlight-gold); }
+        .resources-dashboard-section { max-width: 1200px; margin: 0 auto 6rem; padding: 0 24px; }
+        .resources-grid-layout { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 3rem; }
+        .news-list-container { display: flex; flex-direction: column; gap: 1.2rem; }
+        .news-row-item { background: var(--pure-white); border-radius: 10px; padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; box-shadow: var(--box-shadow-subtle); border-left: 6px solid var(--secondary-accent); transition: var(--transition-smooth); }
+        .news-row-item:hover { transform: translateX(5px); }
+        .news-headline-text { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .news-publishing-date { font-size: 0.88rem; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
+        .news-redirect-link { width: 42px; height: 42px; background: var(--light-bg); color: var(--primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: var(--transition-smooth); }
+        .news-row-item:hover .news-redirect-link { background: var(--primary-color); color: var(--pure-white); }
+        .impact-form-card { background: var(--primary-color); color: var(--pure-white); border-radius: 14px; padding: 2.5rem 2rem; align-self: start; }
+        .impact-card-title { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.6rem; text-transform: uppercase; text-align: center; color: var(--highlight-gold); }
+        .impact-card-tagline { font-size: 0.9rem; text-align: center; margin-bottom: 1.8rem; opacity: 0.9; }
+        .impact-input-element { width: 100%; padding: 12px 16px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.1); color: var(--pure-white); font-family: inherit; margin-bottom: 1.2rem; transition: var(--transition-smooth); }
+        .impact-input-element:focus { outline: none; background: var(--pure-white); color: var(--dark-neutral); border-color: var(--highlight-gold); }
+        .impact-submit-button { width: 100%; padding: 14px 0; background: var(--highlight-gold); color: white; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; transition: 0.2s; text-transform: uppercase; }
+        .impact-submit-button:hover { background: var(--highlight-gold-hover); }
+        /* Footer exact original styles (contact updated) */
+        .global-site-footer { background: var(--primary-color); color: var(--pure-white); padding: 5rem 0 0; }
+        .footer-grid-container { max-width: 1200px; margin: 0 auto; padding: 0 24px 4rem; display: grid; grid-template-columns: 1.3fr 0.8fr 0.8fr 1.1fr; gap: 3rem; }
+        .footer-heading-title { font-size: 1.15rem; text-transform: uppercase; color: var(--highlight-gold); margin-bottom: 1.8rem; }
+        .footer-corporate-summary { font-size: 0.9rem; opacity: 0.85; margin-bottom: 1.5rem; }
+        .footer-social-media-icons { display: flex; gap: 1rem; }
+        .footer-social-media-icons a { width: 38px; height: 38px; background: rgba(255,255,255,0.08); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+        .footer-social-media-icons a:hover { background: var(--highlight-gold); color: var(--primary-color); }
+        .footer-links-list { list-style: none; }
+        .footer-links-list li { margin-bottom: 0.9rem; }
+        .footer-links-list a { color: white; text-decoration: none; font-size: 0.9rem; opacity: 0.85; transition: 0.2s; }
+        .footer-links-list a:hover { opacity: 1; color: var(--highlight-gold); padding-left: 5px; }
+        .footer-contact-details { list-style: none; }
+        .footer-contact-details li { margin-bottom: 1rem; display: flex; gap: 12px; font-size: 0.9rem; }
+        .contact-icon { color: var(--highlight-gold); }
+        .footer-copyright-strip { border-top: 1px solid rgba(255,255,255,0.12); padding: 2rem 24px; text-align: center; font-size: 0.85rem; }
+        /* Responsive (exact original breakpoints) */
+        @media (max-width: 1024px) {
+            .hero-display-heading { font-size: 2.8rem; }
+            .spotlight-grid-layout, .methodology-grid-layout, .portfolio-grid-layout, .forms-events-grid, .stats-grid, .commitment-inner-grid { grid-template-columns: repeat(2, 1fr); }
+            .about-grid-layout, .resources-grid-layout { grid-template-columns: 1fr; }
+            .footer-grid-container { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 992px) {
+            body { padding-top: 75px; }
+            .main-header { height: 75px; }
+            .mobile-toggle-btn { display: flex; }
+            .navigation-drawer { position: fixed; top: 75px; left: -100%; width: 280px; height: calc(100vh - 75px); background: var(--primary-dark); flex-direction: column; align-items: flex-start; padding: 2rem; gap: 2rem; transition: left 0.3s; box-shadow: 2px 0 15px rgba(0,0,0,0.2); }
+            .navigation-drawer.drawer-open { left: 0; }
+            .nav-menu-list { flex-direction: column; width: 100%; gap: 1.2rem; }
+            .dropdown-menu-list { position: relative; width: 100%; background: rgba(255,255,255,0.1); display: none; transform: none; opacity: 1; visibility: visible; }
+            .dropdown-menu-list.submenu-active { display: block; }
+            .action-donate-btn { width: 100%; text-align: center; }
+            .mobile-toggle-btn.transformed .bar:nth-child(1) { transform: rotate(45deg) translate(4px,5px); }
+            .mobile-toggle-btn.transformed .bar:nth-child(2) { opacity: 0; }
+            .mobile-toggle-btn.transformed .bar:nth-child(3) { transform: rotate(-45deg) translate(7px,-8px); }
+        }
+        @media (max-width: 680px) {
+            .hero-display-heading { font-size: 2rem; }
+            .hero-section { height: auto; padding: 5rem 0; }
+            .spotlight-grid-layout, .methodology-grid-layout, .portfolio-grid-layout, .forms-events-grid, .stats-grid, .commitment-inner-grid, .footer-grid-container { grid-template-columns: 1fr; }
+            .hero-cta-button-group { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER (logo updated with tagline) -->
+    <header class="main-header">
+        <div class="navbar-container">
+            <a href="#home" class="logo-brand">
+                <span class="logo-main">PRACTICAL ACTION ETHIOPIA</span>
+                <span class="logo-sub">Resilience · Equity · Innovation</span>
+            </a>
+            <button class="mobile-toggle-btn" id="mobileMenuBtn" aria-label="Menu"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
+            <nav class="navigation-drawer" id="navigationDrawer">
+                <ul class="nav-menu-list">
+                    <li><a href="#home" class="nav-menu-link active">Home</a></li>
+                    <li><a href="#who-we-are" class="nav-menu-link">Who We Are</a></li>
+                    <li class="has-dropdown">
+                        <a href="#thematic-areas" class="nav-menu-link dropdown-trigger" id="dropdownTrigger">Our Work <i class="fa-solid fa-chevron-down drop-icon"></i></a>
+                        <ul class="dropdown-menu-list" id="dropdownMenuList">
+                            <li><a href="#thematic-areas" class="dropdown-menu-link">Thematic Areas</a></li>
+                            <li><a href="#projects" class="dropdown-menu-link">Projects</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#volunteer-events" class="nav-menu-link">Get Involved</a></li>
+                    <li><a href="#resources" class="nav-menu-link">Resources</a></li>
+                    <li><a href="#contact-footer" class="nav-menu-link">Contact</a></li>
+                </ul>
+                <div class="nav-cta-wrapper"><a href="#" id="donateNavBtn" class="action-donate-btn">Donate</a></div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero (unchanged) -->
+        <section class="hero-section" id="home">
+            <div class="hero-container-box">
+                <h1 class="hero-display-heading">Resilient Communities, Ingenious Solutions</h1>
+                <p class="hero-supporting-text">Practical Action Ethiopia – women‑led NGO empowering communities through climate‑smart agriculture, clean water, education, health, and renewable energy.</p>
+                <div class="hero-cta-button-group">
+                    <a href="#thematic-areas" class="interactive-btn btn-white">Our Thematic Areas</a>
+                    <a href="#volunteer-events" class="interactive-btn btn-green">Support Our Work</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Spotlight Cards (unchanged) -->
+        <section class="spotlight-cards-section" id="thematic-areas">
+            <div class="spotlight-grid-layout">
+                <div class="spotlight-card-item"><div class="spotlight-icon-frame"><i class="fa-solid fa-venus-mars spotlight-icon"></i></div><h3 class="spotlight-card-title">Women & Youth Empowerment</h3><p class="spotlight-card-description">Self‑help groups, income generation, girl child education, and ending child marriage & harmful practices.</p></div>
+                <div class="spotlight-card-item"><div class="spotlight-icon-frame"><i class="fa-solid fa-seedling spotlight-icon"></i></div><h3 class="spotlight-card-title">Climate Resilient Agriculture</h3><p class="spotlight-card-description">Eco‑friendly farming, agroecology, drought resilience, soil conservation & input distribution.</p></div>
+                <div class="spotlight-card-item"><div class="spotlight-icon-frame"><i class="fa-solid fa-hand-holding-droplet spotlight-icon"></i></div><h3 class="spotlight-card-title">Clean Water & Health</h3><p class="spotlight-card-description">Safe drinking water, rainwater harvesting, wells, hygiene awareness, health camps & immunization.</p></div>
+            </div>
+        </section>
+
+        <!-- Who We Are (updated with registration details) -->
+        <section class="about-summary-section" id="who-we-are">
+            <div class="about-grid-layout">
+                <div class="about-text-content">
+                    <h3>About Practical Action Ethiopia</h3>
+                    <p><strong>Formally registered on November 18, 2021 (Reg. No. 5925)</strong> – a visionary, women-led NGO founded by local development professionals. We operate across all regions of Ethiopia addressing climate change, poverty, and gender inequality.</p>
+                    <p><strong>Vision:</strong> A resilient and economically vibrant community that provides ingenious solutions to climate challenges.</p>
+                    <p><strong>Mission:</strong> Transform lives by building community-led climate and economic resilience, accelerating creative solutions, and eliminating gender disparities.</p>
+                    <p><strong>Core values:</strong> Radical Transparency, Community Co-Design, Innovation, Integrity, and Respect.</p>
+                </div>
+                <div class="about-image-showcase"><img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&q=80&w=600" alt="Community meeting" loading="lazy"></div>
+            </div>
+        </section>
+
+        <!-- New: Gender Equality & Safeguarding (from documents) -->
+        <div class="commitment-grid-section">
+            <div class="commitment-inner-grid">
+                <div class="commit-card"><h4><i class="fa-solid fa-venus" style="color:var(--highlight-gold)"></i> Gender Equality & Equity</h4><p>We deploy affirmative measures – women-only Self-Help Groups (SHGs), girl-child education packages, and advocacy to end child marriage. Equality as the goal, equity as the path. <strong>500+ women</strong> trained in small-scale business management.</p></div>
+                <div class="commit-card"><h4><i class="fa-solid fa-shield-heart"></i> Safeguarding & PSEAH</h4><p>Zero-Tolerance Policy on exploitation, abuse, or harassment. All personnel sign Safeguarding Code of Conduct. Confidential grievance redress mechanisms for communities. Child & vulnerable adult protection integrated in all programs.</p></div>
+            </div>
+        </div>
+
+        <!-- Methodology (unchanged) -->
+        <section class="methodology-process-section">
+            <div class="methodology-container"><h2 class="global-title">Our Approach</h2>
+                <div class="methodology-grid-layout">
+                    <div class="methodology-step-box"><div class="methodology-badge-number">1</div><h3 class="methodology-step-title">Innovating</h3><p class="methodology-step-body">Developing context‑appropriate, low‑cost technologies with local communities.</p></div>
+                    <div class="methodology-step-box"><div class="methodology-badge-number">2</div><h3 class="methodology-step-title">Demonstrating</h3><p class="methodology-step-body">Piloting and scaling proven solutions through field projects and partnerships.</p></div>
+                    <div class="methodology-step-box"><div class="methodology-badge-number">3</div><h3 class="methodology-step-title">Transforming</h3><p class="methodology-step-body">Advocating for systemic policy change and long‑term resilience.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievement Stats (from fact sheet) -->
+        <section class="achievement-stats">
+            <h2 class="global-title">Our Impact In Numbers</h2>
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-number">500+</div><div class="stat-label">Women trained in business</div><p style="margin-top:10px; font-size:0.85rem;">Income generation & leadership</p></div>
+                <div class="stat-card"><div class="stat-number">1,200+</div><div class="stat-label">Children supported</div><p style="margin-top:10px; font-size:0.85rem;">School materials & literacy</p></div>
+                <div class="stat-card"><div class="stat-number">10</div><div class="stat-label">Water points built</div><p style="margin-top:10px; font-size:0.85rem;">3,000+ residents with clean water</p></div>
+            </div>
+        </section>
+
+        <!-- Featured Projects (unchanged) -->
+        <section class="portfolio-projects-section" id="projects">
+            <h2 class="global-title">Featured Projects</h2>
+            <div class="portfolio-grid-layout">
+                <div class="portfolio-card-unit"><div class="portfolio-image-mask"><img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&q=80&w=600" alt="Solar irrigation"></div><div class="portfolio-card-content"><h3 class="portfolio-card-heading">Solar Drip Irrigation – Tigray</h3><p class="portfolio-card-paragraph">Solar pumps for water‑stressed farms, boosting food security and income.</p></div></div>
+                <div class="portfolio-card-unit"><div class="portfolio-image-mask"><img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&q=80&w=600" alt="Agroecology training"></div><div class="portfolio-card-content"><h3 class="portfolio-card-heading">Agroecology Training – Oromia</h3><p class="portfolio-card-paragraph">Training 500+ farmers in organic, multi‑crop systems and soil conservation.</p></div></div>
+                <div class="portfolio-card-unit"><div class="portfolio-image-mask"><img src="https://images.unsplash.com/photo-1770567764570-ebe9b5d0c02b?auto=format&fit=crop&q=80&w=600" alt="Clean energy clinic"></div><div class="portfolio-card-content"><h3 class="portfolio-card-heading">Solar for Rural Health Clinics</h3><p class="portfolio-card-paragraph">Electrifying remote clinics for vaccine storage and night services.</p></div></div>
+            </div>
+        </section>
+
+        <!-- Partnership & Network (new, from documents) -->
+        <div class="partnership-banner">
+            <div class="partnership-card">
+                <h2><i class="fa-solid fa-handshake"></i> Strategic Alliances & Networks</h2>
+                <p>Practical Action Ethiopia collaborates with local government offices, community-based organizations, international development partners, universities, and private value chains. Signed MOUs with sector-leading organizations ensure technical excellence. Governance: Board of Directors and Executive Director (Netsanet Genene Abebe). We provide transparent quarterly physical and financial reports to all partners.</p>
+                <p style="margin-top:1rem;"><strong>Operational readiness</strong> – deep local roots + robust accountability systems.</p>
+            </div>
+        </div>
+
+        <!-- ===== VOLUNTEER, EVENTS, STAY UPDATED – EXACT ORIGINAL STRUCTURE & STYLES ===== -->
+        <section class="forms-events-section" id="volunteer-events">
+            <div class="forms-events-grid">
+                <div class="form-card">
+                    <h3>🤝 Volunteer With Us</h3>
+                    <form id="volunteerForm">
+                        <div class="input-group"><input type="text" placeholder="Full Name" required></div>
+                        <div class="input-group"><input type="email" placeholder="Email Address" required></div>
+                        <div class="input-group"><input type="tel" placeholder="Phone Number"></div>
+                        <div class="input-group"><select><option>Area of interest</option><option>Agriculture & Food Security</option><option>Education & Literacy</option><option>Health & Hygiene</option><option>Water & Sanitation</option><option>Renewable Energy</option><option>Women & Youth Empowerment</option></select></div>
+                        <div class="input-group"><textarea rows="3" placeholder="Why do you want to volunteer?"></textarea></div>
+                        <button type="submit" class="btn-submit">Apply Now</button>
+                    </form>
+                </div>
+                <div class="events-card">
+                    <h3>📅 Upcoming Events</h3>
+                    <div id="eventsList">
+                        <div class="event-item"><span><strong>Climate Smart Agriculture Workshop</strong><br>Adama, March 25, 2026</span><span class="event-date">Register</span></div>
+                        <div class="event-item"><span><strong>Women’s SHG Summit</strong><br>Addis Ababa, April 10, 2026</span><span class="event-date">Register</span></div>
+                        <div class="event-item"><span><strong>Clean Water Campaign Launch</strong><br>Jimma, May 5, 2026</span><span class="event-date">Register</span></div>
+                    </div>
+                    <p style="margin-top:1.5rem; font-size:0.9rem;"><i class="fa-regular fa-calendar"></i> More events announced on social media.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources & Stay Updated (original styles) -->
+        <section class="resources-dashboard-section" id="resources">
+            <div class="resources-grid-layout">
+                <div>
+                    <h2 class="global-title" style="text-align:left; margin-bottom:2rem;">Latest Resources</h2>
+                    <div class="news-list-container">
+                        <div class="news-row-item"><div><h3 class="news-headline-text">Annual Impact Report 2025</h3><p class="news-publishing-date"><i class="fa-regular fa-calendar"></i> January 2026</p></div><a href="#" class="news-redirect-link"><i class="fa-solid fa-download"></i></a></div>
+                        <div class="news-row-item"><div><h3 class="news-headline-text">Policy Brief: Women in Climate Adaptation</h3><p class="news-publishing-date"><i class="fa-regular fa-calendar"></i> December 2025</p></div><a href="#" class="news-redirect-link"><i class="fa-solid fa-download"></i></a></div>
+                        <div class="news-row-item"><div><h3 class="news-headline-text">WASH Infrastructure Guidelines</h3><p class="news-publishing-date"><i class="fa-regular fa-calendar"></i> October 2025</p></div><a href="#" class="news-redirect-link"><i class="fa-solid fa-download"></i></a></div>
+                    </div>
+                </div>
+                <div class="impact-form-card" id="contact-footer">
+                    <h3 class="impact-card-title">Stay Updated</h3>
+                    <p class="impact-card-tagline">Subscribe to our newsletter or request partnership information.</p>
+                    <form id="newsletterForm">
+                        <input type="text" class="impact-input-element" placeholder="Your Name" required>
+                        <input type="email" class="impact-input-element" placeholder="Email Address" required>
+                        <button type="submit" class="impact-submit-button">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer (exact original layout, contact details updated from documents) -->
+    <footer class="global-site-footer">
+        <div class="footer-grid-container">
+            <div>
+                <h3 class="footer-heading-title">Practical Action Ethiopia</h3>
+                <p class="footer-corporate-summary">Women‑led NGO, reg. No. 5925. Working across all regions for sustainable development through innovative, community‑owned solutions.</p>
+                <div class="footer-social-media-icons"><a href="#"><i class="fa-brands fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-twitter"></i></a><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></div>
+            </div>
+            <div>
+                <h3 class="footer-heading-title">Quick Links</h3>
+                <ul class="footer-links-list"><li><a href="#who-we-are">Who We Are</a></li><li><a href="#thematic-areas">Thematic Areas</a></li><li><a href="#volunteer-events">Get Involved</a></li><li><a href="#resources">Resources</a></li></ul>
+            </div>
+            <div>
+                <h3 class="footer-heading-title">Our Work</h3>
+                <ul class="footer-links-list"><li><a href="#">Women & Youth</a></li><li><a href="#">Agriculture</a></li><li><a href="#">Water & Health</a></li><li><a href="#">Climate & Energy</a></li><li><a href="#">Biodiversity</a></li></ul>
+            </div>
+            <div>
+                <h3 class="footer-heading-title">Contact</h3>
+                <ul class="footer-contact-details">
+                    <li><i class="fa-solid fa-location-dot contact-icon"></i> Addis Ababa, Ethiopia</li>
+                    <li><i class="fa-solid fa-phone contact-icon"></i> +251 9 11 79 10 93 / +251 9 10 86 41 77</li>
+                    <li><i class="fa-solid fa-envelope contact-icon"></i> lilaiesweet@gmail.com / netsanethenon@gmail.com</li>
+                    <li><i class="fa-solid fa-user contact-icon"></i> Executive Director: Netsanet Genene Abebe</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-copyright-strip">
+            <p class="copyright-legal-text">© 2026 Practical Action Ethiopia – Registered under CSO Decree No. 1113/2019. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Combined interactive logic (original + forms) -->
+    <script>
+        (function() {
+            const mobileBtn = document.getElementById('mobileMenuBtn');
+            const drawer = document.getElementById('navigationDrawer');
+            const dropTrigger = document.getElementById('dropdownTrigger');
+            const dropMenu = document.getElementById('dropdownMenuList');
+            const chevron = dropTrigger ? dropTrigger.querySelector('.drop-icon') : null;
+            function closeDrawer() { if(drawer && drawer.classList.contains('drawer-open')) { drawer.classList.remove('drawer-open'); mobileBtn.classList.remove('transformed'); mobileBtn.setAttribute('aria-expanded','false'); } }
+            if(mobileBtn) { mobileBtn.addEventListener('click', (e) => { e.stopPropagation(); const isOpen = drawer.classList.toggle('drawer-open'); mobileBtn.classList.toggle('transformed'); mobileBtn.setAttribute('aria-expanded', isOpen); }); }
+            if(dropTrigger && window.innerWidth <= 992) { dropTrigger.addEventListener('click', (e) => { if(window.innerWidth <= 992) { e.preventDefault(); dropMenu.classList.toggle('submenu-active'); if(chevron) chevron.style.transform = dropMenu.classList.contains('submenu-active') ? 'rotate(180deg)' : 'rotate(0deg)'; } }); }
+            document.addEventListener('click', (e) => { if(window.innerWidth <= 992 && drawer && !drawer.contains(e.target) && !mobileBtn.contains(e.target)) closeDrawer(); });
+            window.addEventListener('resize', () => { if(window.innerWidth > 992 && drawer && drawer.classList.contains('drawer-open')) closeDrawer(); if(window.innerWidth > 992 && dropMenu) dropMenu.classList.remove('submenu-active'); if(chevron && window.innerWidth > 992) chevron.style.transform = ''; });
+            document.querySelectorAll('.action-donate-btn, #donateNavBtn').forEach(btn => btn.addEventListener('click', (e) => { e.preventDefault(); alert('Thank you for considering a donation! Secure payment integration (Stripe/PayPal) can be added. For now, please contact us directly at lilaiesweet@gmail.com.'); }));
+            const volForm = document.getElementById('volunteerForm'); if(volForm) volForm.addEventListener('submit', (e) => { e.preventDefault(); alert('Thank you for volunteering! Our team will contact you within 48 hours.'); volForm.reset(); });
+            const newsForm = document.getElementById('newsletterForm'); if(newsForm) newsForm.addEventListener('submit', (e) => { e.preventDefault(); alert('Subscribed! You will receive our newsletter and updates.'); newsForm.reset(); });
+            document.querySelectorAll('.event-date').forEach(el => { el.style.cursor = 'pointer'; el.addEventListener('click', () => alert('Event registration link: You can integrate a form or email. Thank you for your interest! We will send details to your inbox.')); });
+        })();
+    </script>
+</body>
+</html>
